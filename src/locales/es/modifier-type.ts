@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "Aumenta el nivel de todos los miembros del equipo en 1",
     },
+    "ExpCandyModifierType": {
+      description: "Aumenta la experiencia de un Pokémon en {{expValue}} puntos de EXP",
+    },
     "PokemonBaseStatBoosterModifierType": {
       description: "Aumenta la est. {{statName}} base del portador en un 10%.\nCuanto mayores sean tus IVs, mayor será el límite de acumulación",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "Carameloraro" },
     "RARER_CANDY": { name: "Rarer Candy" },
+    "EXP_CANDY_XS": { name: "Caramelo Exp. XS" },
+    "EXP_CANDY_S": { name: "Caramelo Exp. S" },
+    "EXP_CANDY_M": { name: "Caramelo Exp. M" },
+    "EXP_CANDY_L": { name: "Caramelo Exp. L" },
+    "EXP_CANDY_XL": { name: "Caramelo Exp. XL" },
 
     "MEGA_BRACELET": { name: "Mega-aro", description: "Las Megapiedras están disponibles" },
     "DYNAMAX_BAND": { name: "Maximuñequera", description: "Las Maxisetas están disponibles" },

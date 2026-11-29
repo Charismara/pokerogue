@@ -7442,7 +7442,112 @@
                         "w": 18,
                         "h": 18
                     }
-                }
+                },
+				{
+					"filename": "exp_candy_xs",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 32,
+						"h": 32
+					},
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 10,
+						"w": 12,
+						"h": 12
+					},
+					"frame": {
+						"x": 2,
+						"y": 410,
+						"w": 12,
+						"h": 12
+					}
+				},
+				{
+					"filename": "exp_candy_s",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 32,
+						"h": 32
+					},
+					"spriteSourceSize": {
+						"x": 8,
+						"y": 8,
+						"w": 15,
+						"h": 15
+					},
+					"frame": {
+						"x": 17,
+						"y": 409,
+						"w": 15,
+						"h": 15
+					}
+				},
+				{
+					"filename": "exp_candy_m",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 32,
+						"h": 32
+					},
+					"spriteSourceSize": {
+						"x": 7,
+						"y": 7,
+						"w": 18,
+						"h": 18
+					},
+					"frame": {
+						"x": 35,
+						"y": 407,
+						"w": 18,
+						"h": 18
+					}
+				},
+				{
+					"filename": "exp_candy_l",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 32,
+						"h": 32
+					},
+					"spriteSourceSize": {
+						"x": 5,
+						"y": 5,
+						"w": 21,
+						"h": 21
+					},
+					"frame": {
+						"x": 56,
+						"y": 406,
+						"w": 21,
+						"h": 21
+					}
+				},
+				{
+					"filename": "exp_candy_xl",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 32,
+						"h": 32
+					},
+					"spriteSourceSize": {
+						"x": 4,
+						"y": 4,
+						"w": 23,
+						"h": 23
+					},
+					"frame": {
+						"x": 80,
+						"y": 405,
+						"w": 23,
+						"h": 23
+					}
+				}
 			]
 		}
 	],

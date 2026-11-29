@@ -64,6 +64,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     AllPokemonLevelIncrementModifierType: {
       description: "所有成員寶可夢等級提升1級",
     },
+    ExpCandyModifierType: {
+      description: "一隻寶可夢的經驗值增加{{expValue}}點",
+    },
     PokemonBaseStatBoosterModifierType: {
       description:
                 "增加持有者的{{statName}}10%，個體值越高堆疊\n上限越高.",
@@ -126,6 +129,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
     },
     RARE_CANDY: { name: "神奇糖果" },
     RARER_CANDY: { name: "超神奇糖果" },
+    EXP_CANDY_XS: { name: "經驗糖果 XS" },
+    EXP_CANDY_S: { name: "經驗糖果 S" },
+    EXP_CANDY_M: { name: "經驗糖果 M" },
+    EXP_CANDY_L: { name: "經驗糖果 L" },
+    EXP_CANDY_XL: { name: "經驗糖果 XL" },
     MEGA_BRACELET: {
       name: "超級手鐲",
       description: "能讓攜帶着超級石戰鬥的寶可夢進行\n超級進化",

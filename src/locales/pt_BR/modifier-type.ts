@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "Aumenta em 1 os níveis de todos os Pokémon",
     },
+    "ExpCandyModifierType": {
+      description: "Aumenta a experiência de um Pokémon em {{expValue}} pontos de EXP",
+    },
     "PokemonBaseStatBoosterModifierType": {
       description: "Aumenta o atributo base de {{statName}} em 10%. Quanto maior os IVs, maior o limite de aumento",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "Doce Raro" },
     "RARER_CANDY": { name: "Doce Raríssimo" },
+    "EXP_CANDY_XS": { name: "Doce EXP XS" },
+    "EXP_CANDY_S": { name: "Doce EXP S" },
+    "EXP_CANDY_M": { name: "Doce EXP M" },
+    "EXP_CANDY_L": { name: "Doce EXP L" },
+    "EXP_CANDY_XL": { name: "Doce EXP XL" },
 
     "MEGA_BRACELET": { name: "Mega Bracelete", description: "Mega Pedras ficam disponíveis" },
     "DYNAMAX_BAND": { name: "Bracelete Dynamax", description: "Cogumáximos ficam disponíveis" },

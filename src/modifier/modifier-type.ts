@@ -558,6 +558,23 @@ export class AllPokemonLevelIncrementModifierType extends ModifierType {
   }
 }
 
+export class ExpCandyModifierType extends PokemonModifierType {
+  public expValue: integer;
+
+  constructor(localeKey: string, iconImage: string, expValue: integer) {
+    super(localeKey, iconImage,
+      (_type, args) => new Modifiers.ExpCandyModifier(this, (args[0] as PlayerPokemon).id, expValue),
+      (pokemon: PlayerPokemon) => pokemon.level >= pokemon.scene.getMaxExpLevel() ? PartyUiHandler.NoEffectMessage : null,
+      "exp_candy");
+
+    this.expValue = expValue;
+  }
+
+  getDescription(scene: BattleScene): string {
+    return i18next.t("modifierType:ModifierType.ExpCandyModifierType.description", { expValue: this.expValue });
+  }
+}
+
 function getBaseStatBoosterItemName(stat: Stat) {
   switch (stat) {
   case Stat.HP:
@@ -1012,6 +1029,15 @@ export class EnemyEndureChanceModifierType extends ModifierType {
 export type ModifierTypeFunc = () => ModifierType;
 type WeightedModifierTypeWeightFunc = (party: Pokemon[], rerollCount?: integer) => integer;
 
+/**
+ * Builds a weight function for experience candies that only allows them to appear
+ * from a given wave on. Sizes are gated this way so that in the first section of a
+ * run (waves 1-10) at most the XS variant can appear.
+ */
+const expCandyWeight = (minWave: integer, weight: integer): WeightedModifierTypeWeightFunc => {
+  return (party: Pokemon[]) => ((party[0]?.scene?.currentBattle?.waveIndex ?? 1) >= minWave ? weight : 0);
+};
+
 class WeightedModifierType {
   public modifierType: ModifierType;
   public weight: integer | WeightedModifierTypeWeightFunc;
@@ -1038,6 +1064,14 @@ export const modifierTypes = {
 
   RARE_CANDY: () => new PokemonLevelIncrementModifierType("modifierType:ModifierType.RARE_CANDY", "rare_candy"),
   RARER_CANDY: () => new AllPokemonLevelIncrementModifierType("modifierType:ModifierType.RARER_CANDY", "rarer_candy"),
+
+  // Experience candies. Larger (and stronger) variants are gated to later waves so that
+  // in the first section of a run (waves 1-10) at most the XS variant can appear.
+  EXP_CANDY_XS: () => new ExpCandyModifierType("modifierType:ModifierType.EXP_CANDY_XS", "exp_candy_xs", 100),
+  EXP_CANDY_S: () => new ExpCandyModifierType("modifierType:ModifierType.EXP_CANDY_S", "exp_candy_s", 300),
+  EXP_CANDY_M: () => new ExpCandyModifierType("modifierType:ModifierType.EXP_CANDY_M", "exp_candy_m", 1000),
+  EXP_CANDY_L: () => new ExpCandyModifierType("modifierType:ModifierType.EXP_CANDY_L", "exp_candy_l", 3000),
+  EXP_CANDY_XL: () => new ExpCandyModifierType("modifierType:ModifierType.EXP_CANDY_XL", "exp_candy_xl", 10000),
 
   EVOLUTION_ITEM: () => new EvolutionItemModifierTypeGenerator(false),
   RARE_EVOLUTION_ITEM: () => new EvolutionItemModifierTypeGenerator(true),
@@ -1235,6 +1269,8 @@ const modifierPool: ModifierPool = {
   [ModifierTier.COMMON]: [
     new WeightedModifierType(modifierTypes.POKEBALL, 6),
     new WeightedModifierType(modifierTypes.RARE_CANDY, 2),
+    new WeightedModifierType(modifierTypes.EXP_CANDY_XS, 3),
+    new WeightedModifierType(modifierTypes.EXP_CANDY_S, expCandyWeight(11, 2), 2),
     new WeightedModifierType(modifierTypes.POTION, (party: Pokemon[]) => {
       const thresholdPartyMemberCount = Math.min(party.filter(p => (p.getInverseHp() >= 10 || p.getHpRatio() <= 0.875) && !p.isFainted()).length, 3);
       return thresholdPartyMemberCount * 3;
@@ -1313,6 +1349,7 @@ const modifierPool: ModifierPool = {
       return Math.min(Math.ceil(party[0].scene.currentBattle.waveIndex / 15), 8);
     }, 8),
     new WeightedModifierType(modifierTypes.MAP, (party: Pokemon[]) => party[0].scene.gameMode.isClassic ? 1 : 0, 1),
+    new WeightedModifierType(modifierTypes.EXP_CANDY_M, expCandyWeight(21, 2), 2),
     new WeightedModifierType(modifierTypes.TM_GREAT, 2),
     new WeightedModifierType(modifierTypes.MEMORY_MUSHROOM, (party: Pokemon[]) => {
       if (!party.find(p => p.getLearnableLevelMoves().length)) {
@@ -1351,6 +1388,8 @@ const modifierPool: ModifierPool = {
     }, 10),
     new WeightedModifierType(modifierTypes.REVIVER_SEED, 4),
     new WeightedModifierType(modifierTypes.CANDY_JAR, 5),
+    new WeightedModifierType(modifierTypes.EXP_CANDY_L, expCandyWeight(31, 2), 2),
+    new WeightedModifierType(modifierTypes.EXP_CANDY_XL, expCandyWeight(41, 1), 1),
     new WeightedModifierType(modifierTypes.ATTACK_TYPE_BOOSTER, 10),
     new WeightedModifierType(modifierTypes.TM_ULTRA, 8),
     new WeightedModifierType(modifierTypes.RARER_CANDY, 4),

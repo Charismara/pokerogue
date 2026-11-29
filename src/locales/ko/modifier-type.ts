@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "자신의 모든 포켓몬의 레벨이 1씩 상승",
     },
+    "ExpCandyModifierType": {
+      description: "포켓몬 1마리의 경험치가 {{expValue}}만큼 상승",
+    },
     "PokemonBaseStatBoosterModifierType": {
       description: "지니게 하면 {{statName}} 종족값을 10% 올려준다. 개체값이 높을수록 더 많이 누적시킬 수 있다.",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "이상한사탕" },
     "RARER_CANDY": { name: "더이상한사탕" },
+    "EXP_CANDY_XS": { name: "경험사탕 XS" },
+    "EXP_CANDY_S": { name: "경험사탕 S" },
+    "EXP_CANDY_M": { name: "경험사탕 M" },
+    "EXP_CANDY_L": { name: "경험사탕 L" },
+    "EXP_CANDY_XL": { name: "경험사탕 XL" },
 
     "MEGA_BRACELET": { name: "메가링", description: "메가스톤을 사용 가능" },
     "DYNAMAX_BAND": { name: "다이맥스 밴드", description: "다이버섯을 사용 가능" },

@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "Increases all party members' level by 1",
     },
+    "ExpCandyModifierType": {
+      description: "Increases a Pokémon's experience by {{expValue}} EXP. Points",
+    },
     "PokemonBaseStatBoosterModifierType": {
       description: "Increases the holder's base {{statName}} by 10%. The higher your IVs, the higher the stack limit.",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "Rare Candy" },
     "RARER_CANDY": { name: "Rarer Candy" },
+    "EXP_CANDY_XS": { name: "Exp. Candy XS" },
+    "EXP_CANDY_S": { name: "Exp. Candy S" },
+    "EXP_CANDY_M": { name: "Exp. Candy M" },
+    "EXP_CANDY_L": { name: "Exp. Candy L" },
+    "EXP_CANDY_XL": { name: "Exp. Candy XL" },
 
     "MEGA_BRACELET": { name: "Mega Bracelet", description: "Mega Stones become available" },
     "DYNAMAX_BAND": { name: "Dynamax Band", description: "Max Mushrooms become available" },

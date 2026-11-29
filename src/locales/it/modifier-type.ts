@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "Aumenta il livello di tutti i Pokémon nel gruppo di 1",
     },
+    "ExpCandyModifierType": {
+      description: "Aumenta di {{expValue}} i punti esperienza di un Pokémon",
+    },
     "PokemonBaseStatBoosterModifierType": {
       description: "Aumenta {{statName}} di base del possessore del 10%",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "Caramella Rara" },
     "RARER_CANDY": { name: "Caramella Molto Rara" },
+    "EXP_CANDY_XS": { name: "Caramella Exp. XS" },
+    "EXP_CANDY_S": { name: "Caramella Exp. S" },
+    "EXP_CANDY_M": { name: "Caramella Exp. M" },
+    "EXP_CANDY_L": { name: "Caramella Exp. L" },
+    "EXP_CANDY_XL": { name: "Caramella Exp. XL" },
 
     "MEGA_BRACELET": { name: "Megapolsiera", description: "Le Megapietre sono disponibili" },
     "DYNAMAX_BAND": { name: "Polsino Dynamax", description: "I Fungomax sono disponibili" },

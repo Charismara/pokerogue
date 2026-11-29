@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "Fait monter toute l’équipe d’un niveau",
     },
+    "ExpCandyModifierType": {
+      description: "Augmente de {{expValue}} les points d’expérience d’un Pokémon",
+    },
     "PokemonBaseStatBoosterModifierType": {
 	  description: "Augmente de 10% {{statName}} de base de son porteur. Plus les IV sont hauts, plus il peut en porter.",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "Super Bonbon" },
     "RARER_CANDY": { name: "Hyper Bonbon" },
+    "EXP_CANDY_XS": { name: "Bonbon Exp. XS" },
+    "EXP_CANDY_S": { name: "Bonbon Exp. S" },
+    "EXP_CANDY_M": { name: "Bonbon Exp. M" },
+    "EXP_CANDY_L": { name: "Bonbon Exp. L" },
+    "EXP_CANDY_XL": { name: "Bonbon Exp. XL" },
 
     "MEGA_BRACELET": { name: "Méga-Bracelet", description: "Débloque les Méga-Gemmes" },
     "DYNAMAX_BAND": { name: "Poignet Dynamax", description: "Débloque le Dynamax" },
