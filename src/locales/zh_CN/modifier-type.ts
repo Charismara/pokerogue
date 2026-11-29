@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "所有成员宝可梦等级提升1级",
     },
+    "ExpCandyModifierType": {
+      description: "一只宝可梦的经验值增加{{expValue}}点",
+    },
     "PokemonBaseStatBoosterModifierType": {
       description: "增加持有者的{{statName}}10%，个体值越高堆叠\n上限越高.",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "神奇糖果" },
     "RARER_CANDY": { name: "超神奇糖果" },
+    "EXP_CANDY_XS": { name: "经验糖果 XS" },
+    "EXP_CANDY_S": { name: "经验糖果 S" },
+    "EXP_CANDY_M": { name: "经验糖果 M" },
+    "EXP_CANDY_L": { name: "经验糖果 L" },
+    "EXP_CANDY_XL": { name: "经验糖果 XL" },
 
     "MEGA_BRACELET": { name: "超级手镯", description: "能让携带着超级石战斗的宝可梦进行\n超级进化" },
     "DYNAMAX_BAND": { name: "极巨腕带", description: "能让携带着极巨菇菇战斗的宝可梦进行\n极巨化" },

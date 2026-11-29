@@ -1,5 +1,5 @@
 import * as ModifierTypes from "./modifier-type";
-import { LearnMovePhase, LevelUpPhase, PokemonHealPhase } from "../phases";
+import { ExpPhase, LearnMovePhase, LevelUpPhase, PokemonHealPhase } from "../phases";
 import BattleScene from "../battle-scene";
 import { getLevelTotalExp } from "../data/exp";
 import { PokeballType } from "../data/pokeball";
@@ -1275,6 +1275,25 @@ export class PokemonLevelIncrementModifier extends ConsumablePokemonModifier {
     pokemon.addFriendship(5);
 
     pokemon.scene.unshiftPhase(new LevelUpPhase(pokemon.scene, pokemon.scene.getParty().indexOf(pokemon), pokemon.level - levelCount.value, pokemon.level));
+
+    return true;
+  }
+}
+
+export class ExpCandyModifier extends ConsumablePokemonModifier {
+  private expValue: integer;
+
+  constructor(type: ModifierType, pokemonId: integer, expValue: integer) {
+    super(type, pokemonId);
+
+    this.expValue = expValue;
+  }
+
+  apply(args: any[]): boolean {
+    const pokemon = args[0] as PlayerPokemon;
+    const partyIndex = pokemon.scene.getParty().indexOf(pokemon);
+    // The EXP phase applies EXP boosters, shows the EXP gain message, handles level ups and refreshes the battle UI
+    pokemon.scene.unshiftPhase(new ExpPhase(pokemon.scene, partyIndex, this.expValue));
 
     return true;
   }

@@ -63,6 +63,9 @@ export const modifierType: ModifierTypeTranslationEntries = {
     "AllPokemonLevelIncrementModifierType": {
       description: "Erhöht das Level aller Teammitglieder um 1",
     },
+    "ExpCandyModifierType": {
+      description: "Erhöht die Erfahrungspunkte eines Pokémon um {{expValue}} EP",
+    },
     "PokemonBaseStatBoosterModifierType": {
       description: "Erhöht den {{statName}} Basiswert des Trägers um 10%. Das Stapellimit erhöht sich, je höher dein IS-Wert ist.",
     },
@@ -131,6 +134,11 @@ export const modifierType: ModifierTypeTranslationEntries = {
 
     "RARE_CANDY": { name: "Sonderbonbon" },
     "RARER_CANDY": { name: "Supersondererbonbon" },
+    "EXP_CANDY_XS": { name: "EP-Bonbon XS" },
+    "EXP_CANDY_S": { name: "EP-Bonbon S" },
+    "EXP_CANDY_M": { name: "EP-Bonbon M" },
+    "EXP_CANDY_L": { name: "EP-Bonbon L" },
+    "EXP_CANDY_XL": { name: "EP-Bonbon XL" },
 
     "MEGA_BRACELET": { name: "Mega-Armband", description: "Mega-Steine werden verfügbar" },
     "DYNAMAX_BAND": { name: "Dynamax-Band", description: "Dyna-Pilze werden verfügbar" },
